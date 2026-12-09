@@ -40,3 +40,4 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 | 09/12/2026 | Ficha do contato passou a listar seus processos e casos pelo identificador do cliente. Endpoint autenticado testado com contato que aparece em 119 processos do backup. |
 | 09/12/2026 | Leitura passou a combinar o backup total e os diferenciais de 31/10, 02/11 e 05/11 pelo código, prevalecendo a última versão. Conferidos os 81 processos do último diferencial; todos coincidem com a leitura final. Ausência de registro no diferencial não equivale a exclusão. |
 | 09/12/2026 | Publicados os arquivos de código e documentação no repositório `digitalieker/holocron`; listagem remota da raiz conferida. Banco e backups ficaram fora da publicação. |
+| 09/12/2026 | Adicionada saída da sessão com revogação do token no banco local. Teste de autenticação e revogação passou em banco temporário. |
