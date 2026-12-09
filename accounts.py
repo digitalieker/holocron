@@ -111,6 +111,12 @@ def session(token):
             WHERE s.token_hash=? AND s.expires_at>? AND a.active=1""", (digest(token), time.time())).fetchone()
 
 
+def logout(token):
+    if token:
+        with connect() as db:
+            db.execute("DELETE FROM sessions WHERE token_hash=?", (digest(token),))
+
+
 def send_invitation(login, requester=None):
     host = os.environ["HOLOCRON_SMTP_HOST"]
     sender = os.environ["HOLOCRON_SMTP_FROM"]
