@@ -11,7 +11,7 @@ Estado conferido em 09/12/2026. **Consulta** indica uma tela funcional nesta ver
 | Atendimentos | Linha do tempo, conversão em caso/processo, honorários | Especificada |
 | Dashboard e indicadores | Painéis operacionais e indicadores | Especificada |
 | Documentos | Organização documental e vínculo com cliente/processo | Especificada |
-| Financeiro | Honorários, faturamento por cliente/caso/processo, entradas, despesas, centros de custo. Timesheet não utilizado neste escritório | Especificada |
+| Financeiro | Honorários, faturamento por cliente/caso/processo, entradas, despesas, centros de custo. Timesheet não utilizado neste escritório | Consulta inicial de entradas, honorários e despesas; faturamento e operações pendentes |
 | Comunicação e publicações | Publicações, andamentos, avisos e alertas | Especificada |
 | Kanban e workflows | Quadros, etapas, tarefas e automações | Especificada |
 | Relatórios e auditoria | Relatórios operacionais e trilha de alterações | Especificada |
