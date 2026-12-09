@@ -14,7 +14,7 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 - Importação das 11 contas pendentes para SQLite, login local, ativação por convite e envio de convites via SMTP configurado estão no código. Os dados jurídicos ainda são lidos diretamente do ZIP e não são gravados no banco.
 - Nenhuma ficha completa com ações, importação jurídica persistente ou integração de e-mail configurada foi verificada nesta versão. Até implementar permissões por perfil e sigilo, as APIs de dados do protótipo são restritas ao administrador inicial.
 - Usuário temporário de importação solicitado. Sua criação e remoção automática dependem do importador persistente e da autenticação, ainda inexistentes nesta versão.
-- Ativação implementada no código para `tomas@djuricadvocacia.com` e convites enviados pelo administrador aos demais. O envio real depende de credenciais SMTP locais ainda não configuradas; nenhum convite foi enviado.
+- Ativação inicial implementada no código para `tomas@djuricadvocacia.com`. O envio real depende de credenciais SMTP locais ainda não configuradas; nenhum convite foi enviado. Convites aos demais permanecem bloqueados até haver permissões por perfil e sigilo.
 - Código e documentação publicados no repositório remoto `digitalieker/holocron` em 09/12/2026, pela conexão GitHub. A listagem da raiz remota foi conferida. O repositório local desta pasta ainda não possui `.git`, portanto alterações futuras exigem sincronização explícita.
 
 ## Próximas verificações
