@@ -14,7 +14,7 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 - Importação das 11 contas pendentes para SQLite, login local, ativação por convite e envio de convites via SMTP configurado estão no código. Os dados jurídicos ainda são lidos diretamente do ZIP e não são gravados no banco.
 - Nenhuma ficha completa com ações, importação jurídica persistente ou integração de e-mail configurada foi verificada nesta versão. Até implementar permissões por perfil e sigilo, as APIs de dados do protótipo são restritas ao administrador inicial.
 - Usuário temporário de importação solicitado. Sua criação e remoção automática dependem do importador persistente e da autenticação, ainda inexistentes nesta versão.
-- Ativação inicial implementada no código para `tomas@djuricadvocacia.com`. O envio real depende de credenciais SMTP locais ainda não configuradas; nenhum convite foi enviado. Convites aos demais permanecem bloqueados até haver permissões por perfil e sigilo.
+- Ativação inicial implementada no código para `tomas@djuricadvocacia.com`. Hostinger informada pelo usuário; envio usa `smtp.hostinger.com:465` com SSL e pede a senha da caixa no terminal, sem armazená-la. SMTP simulado em teste; envio real ainda não verificado. Convites aos demais permanecem bloqueados até haver permissões por perfil e sigilo.
 - Código e documentação publicados no repositório remoto `digitalieker/holocron` em 09/12/2026, pela conexão GitHub. A listagem da raiz remota foi conferida. O repositório local desta pasta ainda não possui `.git`, portanto alterações futuras exigem sincronização explícita.
 
 ## Próximas verificações
@@ -42,3 +42,4 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 | 09/12/2026 | Publicados os arquivos de código e documentação no repositório `digitalieker/holocron`; listagem remota da raiz conferida. Banco e backups ficaram fora da publicação. |
 | 09/12/2026 | Adicionada saída da sessão com revogação do token no banco local. Teste de autenticação e revogação passou em banco temporário. |
 | 09/12/2026 | Consulta financeira inicial: 789 entradas, 348 honorários e 6 despesas após combinação dos backups. Teste HTTP retornou dados ao administrador e 403 a outro usuário. Interface ainda não conferida visualmente devido ao isolamento de rede entre sessões de execução e navegador. |
+| 09/12/2026 | Configurado envio inicial por SMTP da Hostinger, com senha solicitada no terminal. Teste de envio simulado passou; nenhum e-mail real foi enviado. |
