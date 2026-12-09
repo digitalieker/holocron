@@ -1,6 +1,7 @@
 """Contas importadas e ativação por convite de uso único."""
 import hashlib
 import hmac
+import getpass
 import os
 import secrets
 import sqlite3
@@ -118,10 +119,13 @@ def logout(token):
 
 
 def send_invitation(login, requester=None):
-    host = os.environ["HOLOCRON_SMTP_HOST"]
-    sender = os.environ["HOLOCRON_SMTP_FROM"]
-    username = os.environ["HOLOCRON_SMTP_USER"]
-    password = os.environ["HOLOCRON_SMTP_PASSWORD"]
+    host = os.environ.get("HOLOCRON_SMTP_HOST", "smtp.hostinger.com")
+    sender = os.environ.get("HOLOCRON_SMTP_FROM", ADMIN_EMAIL)
+    username = os.environ.get("HOLOCRON_SMTP_USER", sender)
+    password = os.environ.get("HOLOCRON_SMTP_PASSWORD")
+    if password is None:
+        password = getpass.getpass(f"Senha do e-mail {username}: ")
+    port = int(os.environ.get("HOLOCRON_SMTP_PORT", "465"))
     token = invite(login, requester)
     message = EmailMessage()
     message["From"] = sender
@@ -132,8 +136,10 @@ def send_invitation(login, requester=None):
         f"http://127.0.0.1:8765/?ativar={token}\n"
         "O convite expira em uma hora e pode ser usado uma única vez."
     )
-    with smtplib.SMTP(host, int(os.environ.get("HOLOCRON_SMTP_PORT", "587")), timeout=15) as smtp:
-        smtp.starttls()
+    connection = smtplib.SMTP_SSL(host, port, timeout=15) if port == 465 else smtplib.SMTP(host, port, timeout=15)
+    with connection as smtp:
+        if port != 465:
+            smtp.starttls()
         smtp.login(username, password)
         smtp.send_message(message)
 
