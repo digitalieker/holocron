@@ -8,11 +8,11 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 
 - Projeto local nesta pasta com `app.py`, `index.html` e `README.md`.
 - Servidor HTTP na interface local `127.0.0.1:8765`, com leitura do ZIP por `zipfile` e `csv`.
-- Telas de listagem, pesquisa e detalhes de processos, contatos e usuários, protegidas por sessão. Lista paginada em grupos de 30 registros, com carregamento adicional e filtro de status para processos.
+- Telas de listagem, pesquisa e detalhes de processos, contatos e usuários, protegidas por sessão. Lista paginada em grupos de 30 registros, com carregamento adicional e filtro de status para processos. Consulta inicial do Financeiro com entradas, honorários e despesas.
 - Backup total isolado: 2.050 processos, 2.455 contatos e 11 usuários. Leitura conjunta do total e dos três diferenciais em ordem cronológica: 2.061 processos, 2.458 contatos e 11 usuários.
 - Exportação contém identificadores, logins e perfis de usuários. O cabeçalho de `Usuário.csv` não apresenta campo de senha.
 - Importação das 11 contas pendentes para SQLite, login local, ativação por convite e envio de convites via SMTP configurado estão no código. Os dados jurídicos ainda são lidos diretamente do ZIP e não são gravados no banco.
-- Nenhuma ficha completa com ações, importação jurídica persistente ou integração de e-mail configurada foi verificada nesta versão.
+- Nenhuma ficha completa com ações, importação jurídica persistente ou integração de e-mail configurada foi verificada nesta versão. Até implementar permissões por perfil e sigilo, as APIs de dados do protótipo são restritas ao administrador inicial.
 - Usuário temporário de importação solicitado. Sua criação e remoção automática dependem do importador persistente e da autenticação, ainda inexistentes nesta versão.
 - Ativação implementada no código para `tomas@djuricadvocacia.com` e convites enviados pelo administrador aos demais. O envio real depende de credenciais SMTP locais ainda não configuradas; nenhum convite foi enviado.
 - Código e documentação publicados no repositório remoto `digitalieker/holocron` em 09/12/2026, pela conexão GitHub. A listagem da raiz remota foi conferida. O repositório local desta pasta ainda não possui `.git`, portanto alterações futuras exigem sincronização explícita.
@@ -41,3 +41,4 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 | 09/12/2026 | Leitura passou a combinar o backup total e os diferenciais de 31/10, 02/11 e 05/11 pelo código, prevalecendo a última versão. Conferidos os 81 processos do último diferencial; todos coincidem com a leitura final. Ausência de registro no diferencial não equivale a exclusão. |
 | 09/12/2026 | Publicados os arquivos de código e documentação no repositório `digitalieker/holocron`; listagem remota da raiz conferida. Banco e backups ficaram fora da publicação. |
 | 09/12/2026 | Adicionada saída da sessão com revogação do token no banco local. Teste de autenticação e revogação passou em banco temporário. |
+| 09/12/2026 | Consulta financeira inicial: 789 entradas, 348 honorários e 6 despesas após combinação dos backups. Teste HTTP retornou dados ao administrador e 403 a outro usuário. Interface ainda não conferida visualmente devido ao isolamento de rede entre sessões de execução e navegador. |
