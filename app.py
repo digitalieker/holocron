@@ -86,19 +86,24 @@ def process_order(row):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def current_user(self):
+    def session_token(self):
         cookie = self.headers.get("Cookie", "")
-        token = next((part.strip()[8:] for part in cookie.split(";") if part.strip().startswith("session=")), None)
-        return accounts.session(token)
+        return next((part.strip()[8:] for part in cookie.split(";") if part.strip().startswith("session=")), None)
+
+    def current_user(self):
+        return accounts.session(self.session_token())
 
     def do_POST(self):
-        if self.path not in ("/api/login", "/api/activate", "/api/invite"):
+        if self.path not in ("/api/login", "/api/activate", "/api/invite", "/api/logout"):
             return self.send_error(404)
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length > 4096:
                 return self.send_error(413)
             data = json.loads(self.rfile.read(length))
+            if self.path == "/api/logout":
+                accounts.logout(self.session_token())
+                return self.send_json({"ok": True}, headers={"Set-Cookie": "session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0"})
             if self.path == "/api/activate":
                 return self.send_json({"login": accounts.activate(data["token"], data["password"])})
             if self.path == "/api/login":
