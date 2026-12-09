@@ -114,11 +114,11 @@ class Handler(BaseHTTPRequestHandler):
                 if token is None:
                     return self.send_json({"erro": "Credenciais inválidas"}, 401)
                 return self.send_json({"ok": True}, headers={"Set-Cookie": f"session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"})
-            user = self.current_user()
-            if user is None or user["login"] != accounts.ADMIN_EMAIL:
-                return self.send_json({"erro": "Acesso restrito"}, 403)
-            accounts.send_invitation(data["login"], user["login"])
-            return self.send_json({"ok": True})
+            if self.path == "/api/invite":
+                user = self.current_user()
+                if user is None or user["login"] != accounts.ADMIN_EMAIL:
+                    return self.send_json({"erro": "Acesso restrito"}, 403)
+                return self.send_json({"erro": "Convites da equipe serão liberados com as permissões por perfil"}, 409)
         except (KeyError, ValueError, PermissionError, OSError) as error:
             return self.send_json({"erro": str(error)}, 400)
 
