@@ -26,6 +26,27 @@ document.querySelector('header').append(logoutButton);
 fetch('/api/status').then(response => response.json()).then(status => {
   logoutButton.hidden = !status.usuario;
 });
+labels.financeiro = 'Financeiro';
+const financeButton = document.createElement('button');
+financeButton.dataset.tab = 'financeiro';
+financeButton.textContent = 'Financeiro';
+document.querySelector('header nav').append(financeButton);
+financeButton.onclick = () => {
+  state.tab = 'financeiro';
+  document.querySelectorAll('[data-tab]').forEach(item => item.classList.toggle('active', item === financeButton));
+  $('search').value = '';
+  load();
+};
+const financeFilter = document.createElement('select');
+financeFilter.setAttribute('aria-label', 'Tipo de registro financeiro');
+for (const [value, title] of [['entradas', 'Entradas'], ['honorarios', 'Honorários'], ['despesas', 'Despesas']]) {
+  const option = document.createElement('option');
+  option.value = value;
+  option.textContent = title;
+  financeFilter.append(option);
+}
+financeFilter.onchange = () => load();
+document.querySelector('#workspace .toolbar:has(#search)').append(financeFilter);
 
 const statusFilter = document.createElement('select');
 statusFilter.id = 'status-filter';
@@ -50,11 +71,13 @@ render = function () {
   $('count').textContent = `${state.items.length} de ${state.total} registros`;
   more.hidden = state.items.length >= state.total;
   statusFilter.hidden = state.tab !== 'processos';
+  financeFilter.hidden = state.tab !== 'financeiro';
   $('list').replaceChildren();
   const columns = state.tab === 'processos'
     ? ['TÍTULO', 'CLIENTE / PASTA', 'AÇÃO / FORO', 'ÚLT. MOV.']
     : state.tab === 'contatos' ? ['NOME', 'TIPO', 'TELEFONE', 'E-MAIL']
-      : ['USUÁRIO', 'PERFIL', 'STATUS'];
+      : state.tab === 'financeiro' ? ['DESCRIÇÃO', 'VENCIMENTO', 'VALOR', 'STATUS']
+        : ['USUÁRIO', 'PERFIL', 'STATUS'];
   const table = document.createElement('table');
   const header = document.createElement('tr');
   for (const title of columns) {
@@ -68,13 +91,13 @@ render = function () {
     const name = document.createElement('td');
     const open = document.createElement('button');
     open.className = 'record';
-    open.textContent = label(row);
+    open.textContent = state.tab === 'financeiro' ? row.Descrição || row.Descrições || row.Tipo || row['Código'] : label(row);
     open.onclick = async () => {
       state.selected = row;
       const detail = $('detail');
       detail.replaceChildren();
       const heading = document.createElement('h2');
-      heading.textContent = label(row);
+      heading.textContent = open.textContent;
       const fields = document.createElement('div');
       fields.className = 'fields';
       for (const [key, value] of Object.entries(row)) {
@@ -172,6 +195,8 @@ render = function () {
       addCells(tr, [name, [row.Cliente, row.Pasta].filter(Boolean).join(' · '), row['Tipo de ação'] || row['Nome da Vara'], row['Última movimentação']]);
     } else if (state.tab === 'contatos') {
       addCells(tr, [name, row['Tipo do contato'], row['Número dos telefones'], row['Endereços de email']]);
+    } else if (state.tab === 'financeiro') {
+      addCells(tr, [name, row['Data de vencimento'] || row.Data, row.Valor || row.Valores, row.Status]);
     } else {
       addCells(tr, [name, row.Perfil, row.Status]);
     }
@@ -196,7 +221,8 @@ function addCells(tr, values) {
 load = async function (append = false) {
   try {
     const params = new URLSearchParams({q: $('search').value, status: statusFilter.value, offset: append ? state.items.length : 0});
-    const response = await fetch(`/api/${state.tab}?${params}`);
+    const endpoint = state.tab === 'financeiro' ? financeFilter.value : state.tab;
+    const response = await fetch(`/api/${endpoint}?${params}`);
     const data = await response.json();
     if (!response.ok) throw Error(data.erro);
     state.items = append ? state.items.concat(data.items) : data.items;
