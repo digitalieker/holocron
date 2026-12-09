@@ -16,7 +16,10 @@ BACKUP = Path(os.environ.get(
     r"D:\Holocron - Djuric Advocacia\backup-astrea\BACKUP_TOTAL_4815242330439680_2026-10-27.zip",
 ))
 ROOT = Path(__file__).resolve().parent
-TABLES = {"processos": "Processos.csv", "contatos": "Contatos.csv", "usuarios": "Usuário.csv"}
+TABLES = {
+    "processos": "Processos.csv", "contatos": "Contatos.csv", "usuarios": "Usuário.csv",
+    "honorarios": "Honorários.csv", "despesas": "Despesas.csv", "entradas": "Entradas.csv",
+}
 RELATED = {
     "tarefas": ("Tarefas.csv", "Processo"),
     "eventos": ("Eventos.csv", "Processo"),
@@ -126,8 +129,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"disponivel": BACKUP.is_file(), "usuario": user["login"] if user else None,
                                    "administrador": bool(user and user["login"] == accounts.ADMIN_EMAIL)})
         if parsed.path.startswith("/api/"):
-            if self.current_user() is None:
+            user = self.current_user()
+            if user is None:
                 return self.send_json({"erro": "Faça login"}, 401)
+            if user["login"] != accounts.ADMIN_EMAIL:
+                return self.send_json({"erro": "Acesso à versão de teste restrito ao administrador"}, 403)
             if parsed.path.startswith("/api/processo/"):
                 process_id = parsed.path.removeprefix("/api/processo/")
                 if not re.fullmatch(r"\d{12,20}", process_id):
