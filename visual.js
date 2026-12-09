@@ -25,6 +25,7 @@ logoutButton.onclick = async () => {
 document.querySelector('header').append(logoutButton);
 fetch('/api/status').then(response => response.json()).then(status => {
   logoutButton.hidden = !status.usuario;
+  $('invites').hidden = true;
 });
 labels.financeiro = 'Financeiro';
 const financeButton = document.createElement('button');
