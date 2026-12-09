@@ -14,6 +14,18 @@ style.textContent = `
   #more { margin: 15px }
 `;
 document.head.append(style);
+const logoutButton = document.createElement('button');
+logoutButton.textContent = 'Sair';
+logoutButton.setAttribute('aria-label', 'Encerrar sessão');
+logoutButton.hidden = true;
+logoutButton.onclick = async () => {
+  await post('/api/logout', {});
+  location.reload();
+};
+document.querySelector('header').append(logoutButton);
+fetch('/api/status').then(response => response.json()).then(status => {
+  logoutButton.hidden = !status.usuario;
+});
 
 const statusFilter = document.createElement('select');
 statusFilter.id = 'status-filter';
