@@ -15,7 +15,7 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 - Nenhuma ficha completa com ações, importação jurídica persistente ou integração de e-mail configurada foi verificada nesta versão.
 - Usuário temporário de importação solicitado. Sua criação e remoção automática dependem do importador persistente e da autenticação, ainda inexistentes nesta versão.
 - Ativação implementada no código para `tomas@djuricadvocacia.com` e convites enviados pelo administrador aos demais. O envio real depende de credenciais SMTP locais ainda não configuradas; nenhum convite foi enviado.
-- Publicação no repositório remoto ainda não verificada. Não declarar a versão sincronizada com GitHub até confirmar o commit remoto.
+- Código e documentação publicados no repositório remoto `digitalieker/holocron` em 09/12/2026, pela conexão GitHub. A listagem da raiz remota foi conferida. O repositório local desta pasta ainda não possui `.git`, portanto alterações futuras exigem sincronização explícita.
 
 ## Próximas verificações
 
@@ -23,7 +23,7 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 2. Conferir a fidelidade dos campos e relações com os arquivos em `astrea/exploracao-2026-11/dados/`.
 3. Implementar autenticação e armazenamento local antes de habilitar alterações nos registros.
 4. Mapear operações dos botões e formulários por área com as capturas, registrando comportamento observado e lacunas.
-5. Publicar o código sem os dados reais e confirmar a versão remota.
+5. Manter código e documentação sincronizados com o GitHub, sem publicar banco, ZIP ou registros reais.
 
 ## Histórico resumido
 
@@ -39,3 +39,4 @@ Construir no repositório `digitalieker/holocron` um sistema de gestão jurídic
 | 09/12/2026 | Ficha de leitura passou a buscar tarefas, eventos, audiências, históricos, documentos, honorários e despesas pelo código do processo. Endpoint autenticado testado com registro do backup, incluindo 10 históricos. Fluxo visual no navegador ainda pendente. |
 | 09/12/2026 | Ficha do contato passou a listar seus processos e casos pelo identificador do cliente. Endpoint autenticado testado com contato que aparece em 119 processos do backup. |
 | 09/12/2026 | Leitura passou a combinar o backup total e os diferenciais de 31/10, 02/11 e 05/11 pelo código, prevalecendo a última versão. Conferidos os 81 processos do último diferencial; todos coincidem com a leitura final. Ausência de registro no diferencial não equivale a exclusão. |
+| 09/12/2026 | Publicados os arquivos de código e documentação no repositório `digitalieker/holocron`; listagem remota da raiz conferida. Banco e backups ficaram fora da publicação. |
